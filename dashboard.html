@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Studio - Beranda</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <script>
+      if (sessionStorage.getItem("loggedin") !== "true") {
+        alert("Anda harus login untuk mengakses halaman ini!");
+        window.location.href = "index.html";
+      }
+    </script>
+
+    <style>
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      li {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        color: #333;
+        line-height: 1.6;
+      }
+      .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      a {
+        text-decoration: none;
+        color: #3498db;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+      }
+      .btn:hover {
+        background-color: #2980b9;
+      }
+
+      /* Header & Navigasi */
+      .main-header {
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2c3e50;
+      }
+
+      /* Navigasi Utama (Desktop) */
+      .main-nav {
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+        margin-left: 1.5rem;
+      }
+      .main-nav a {
+        margin-left: 1.5rem;
+        font-weight: 500;
+        color: #555;
+        transition: color 0.3s ease;
+        white-space: nowrap;
+      }
+
+      /* KELOMPOK KONTROL KANAN */
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-info-span {
+        font-weight: 600;
+        color: #333;
+        white-space: nowrap;
+      }
+
+      .btn-logout {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+        white-space: nowrap;
+      }
+      .btn-logout:hover {
+        background-color: #c0392b;
+      }
+
+      /* Icon Hamburger */
+      .mobile-menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        color: #2c3e50;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      /* OVERLAY MENU */
+      .overlay-menu {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        z-index: 1001;
+        top: 0;
+        right: 0;
+        background-color: white;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: 0.5s;
+        display: flex;
+        flex-direction: column;
+        padding-top: 10px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .overlay-menu.active {
+        width: 80%;
+        max-width: 300px;
+      }
+      .overlay-menu a {
+        padding: 8px 0;
+        text-decoration: none;
+        font-size: 1.2rem;
+        color: #555;
+        display: block;
+        transition: 0.3s;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+      }
+      .overlay-menu-content {
+        padding: 1.5rem 1rem;
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .overlay-user-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem;
+        border-top: 2px solid #ddd;
+        width: 100%;
+        box-sizing: border-box;
+        gap: 15px;
+        margin-top: auto;
+      }
+
+      .overlay-menu .closebtn {
+        position: absolute;
+        top: 15px;
+        right: 25px;
+        font-size: 2.5rem;
+        text-decoration: none;
+        color: #333;
+      }
+
+      /* Section Umum */
+      section {
+        padding: 4rem 0;
+      }
+      section h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+      .section-subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        color: #777;
+        margin-bottom: 3rem;
+      }
+      #hero {
+        background: linear-gradient(to right, #2c3e50, #34495e);
+        color: white;
+        text-align: center;
+        padding: 6rem 0;
+      }
+      #hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      #hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Grid & Card */
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+      .card-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card-content {
+        padding: 1.5rem;
+      }
+      .card-content h3 {
+        margin-bottom: 0.5rem;
+        color: #34495e;
+      }
+      .card-content p {
+        font-size: 0.95rem;
+        color: #555;
+      }
+      .card-content .tag {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #3498db;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      /* --- FORM KONTAK (DIPERBAIKI) --- */
+      #kontak {
+        background-color: #2c3e50;
+        color: white;
+      }
+      #kontak h2,
+      #kontak .section-subtitle {
+        color: white;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #fff;
+        color: #333;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center; /* PUSATKAN TOMBOL */
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+        max-width: 350px; /* Batasi lebar input */
+        margin-left: auto; /* PUSATKAN GRUP INPUT */
+        margin-right: auto;
+        text-align: left; /* Biarkan label rata kiri */
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+      .form-group textarea {
+        height: 150px;
+      }
+
+      .btn-submit {
+        width: 350px; /* Lebar sama dengan input group */
+        max-width: 90%;
+        margin-top: 1rem;
+        border: none;
+        cursor: pointer;
+        padding: 10px 20px;
+        font-weight: 600;
+      }
+      /* --- AKHIR FORM KONTAK --- */
+
+      /* --- [MEDIA QUERIES - RESPONSIVE] --- */
+      @media (max-width: 768px) {
+        .main-nav {
+          display: none;
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .user-info-span {
+          display: none;
+        }
+        .header-controls {
+          gap: 10px;
+        }
+        #hero {
+          padding: 4rem 0;
+        }
+        #hero h1 {
+          font-size: 2.2rem;
+        }
+        section {
+          padding: 2.5rem 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .overlay-menu.active {
+          width: 100%;
+          max-width: none;
+        }
+        #hero h1 {
+          font-size: 1.8rem;
+        }
+
+        /* [NEW FORM FIXES FOR MOBILE] */
+        .contact-form {
+          padding: 1.5rem;
+        }
+        .form-group {
+          max-width: 100%; /* Grup input menggunakan lebar penuh di HP kecil */
+        }
+        .btn-submit {
+          width: 100%; /* Tombol menggunakan lebar penuh di HP kecil */
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container nav-container">
+        <a href="#" class="logo">Digital Studio</a>
+
+        <nav class="main-nav">
+          <a href="#hero">Beranda</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#portofolio">Portofolio</a>
+          <a href="#tim">Tim</a>
+          <a href="#blog">Blog</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+
+        <div class="header-controls">
+          <span id="welcomeMessageDesktop" class="user-info-span"></span>
+          <button id="logoutButtonMobile" class="btn-logout">Logout</button>
+
+          <div class="mobile-menu-toggle" id="openOverlayMenu">
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="myOverlay" class="overlay-menu">
+      <a href="javascript:void(0)" class="closebtn" id="closeOverlayMenu"
+        >&times;</a
+      >
+
+      <div class="overlay-menu-content">
+        <a href="#hero">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#tim">Tim</a>
+        <a href="#blog">Blog</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+
+      <div class="overlay-user-info">
+        <button id="logoutButtonOverlay" class="btn-logout" style="width: 90%">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <main>
+      <section id="hero">
+        <div class="container">
+          <h1 id="heroWelcome">Selamat Datang!</h1>
+          <p>Terima kasih telah login. Jelajahi layanan dan portofolio kami.</p>
+          <a href="#kontak" class="btn">Mulai Konsultasi Gratis</a>
+        </div>
+      </section>
+
+      <section id="layanan">
+        <div class="container">
+          <h2>Layanan Kami</h2>
+          <p class="section-subtitle">
+            Solusi yang kami tawarkan untuk membantu bisnis Anda bertumbuh.
+          </p>
+
+          <div class="grid-container">
+            <div class="card">
+              <img
+                class="card-img"
+                src="img/toko online.png"
+                alt="Toko Online"
+              />
+              <div class="card-content">
+                <h3>Desain E-Commerce</h3>
+                <p>Pembuatan website toko online yang modern dan fungsional.</p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="img/edukasi.jpg"
+                alt="Website Edukasi"
+              />
+              <div class="card-content">
+                <h3>Website Edukasi</h3>
+                <p>
+                  Pengembangan platform e-learning dan website profil sekolah.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="img/games.jpeg"
+                alt="Landing Page Game"
+              />
+              <div class="card-content">
+                <h3>Landing Page Game</h3>
+                <p>Desain landing page yang menarik untuk promosi game.</p>
+              </div>
+            </div>
+            <div class="card">
+              <img class="card-img" src="img/9.png" alt="Web Mockup" />
+              <div class="card-content">
+                <h3>Web Mockup & Prototyping</h3>
+                <p>Jasa UI/UX desain dan prototyping aplikasi web.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portofolio" style="background-color: #f4f7f6">
+        <div class="container">
+          <h2>Portofolio Kami</h2>
+          <p class="section-subtitle">
+            Beberapa karya terbaik yang pernah kami buat.
+          </p>
+          <div class="grid-container">
+            <div class="card">
+              <img
+                class="card-img"
+                src="img/toko online.png"
+                alt="Proyek E-commerce"
+              />
+              <div class="card-content">
+                <span class="tag">Web Design</span>
+                <h3>Desain Website E-commerce</h3>
+                <p>Klien: PT Kopi Sejahtera</p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                class="card-img"
+                src="img/9.png"
+                alt="Proyek Branding"
+                style="object-position: top"
+              />
+              <div class="card-content">
+                <span class="tag">Branding</span>
+                <h3>Branding Logo "Warung Kita"</h3>
+                <p>Klien: Ibu Rina</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tim">
+        <div class="container">
+          <h2>Tim Profesional Kami</h2>
+          <p class="section-subtitle">
+            Perkenalkan orang-orang hebat di balik semua karya kami.
+          </p>
+          <div class="grid-container">
+            <div class="card team-card">
+              <div class="team-photo"><i class="fas fa-user"></i></div>
+              <div class="card-content">
+                <h3>Rafia a</h3>
+                <p>Lead UI/UX Designer</p>
+              </div>
+            </div>
+            <div class="card team-card">
+              <div class="team-photo"><i class="fas fa-user"></i></div>
+              <div class="card-content">
+                <h3>Nur Rahma</h3>
+                <p>Front-End Developer</p>
+              </div>
+            </div>
+            <div class="card team-card">
+              <div class="team-photo"><i class="fas fa-user"></i></div>
+              <div class="card-content">
+                <h3>Demita</h3>
+                <p>Project Manager</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="blog" style="background-color: #f4f7f6">
+        <div class="container">
+          <h2>Berita & Artikel</h2>
+          <p class="section-subtitle">Baca wawasan terbaru dari tim kami.</p>
+          <div
+            class="grid-container"
+            style="grid-template-columns: 1fr; gap: 1rem"
+          >
+            <div class="blog-post">
+              <h3>5 Tren Desain Web di 2026</h3>
+              <p class="meta">
+                Oleh Admin | 10 Nov 2025 | Kategori: Desain Web
+              </p>
+              <p>Ini adalah deskripsi singkat untuk artikel blog pertama.</p>
+              <a href="#">Baca Selengkapnya</a>
+            </div>
+            <div class="blog-post">
+              <h3>Mengapa Branding Penting?</h3>
+              <p class="meta">Oleh Admin | 05 Nov 2025 | Kategori: Branding</p>
+              <p>Ini adalah deskripsi singkat untuk artikel blog kedua.</p>
+              <a href="#">Baca Selengkapnya</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak">
+        <div class="container">
+          <h2>Hubungi Kami</h2>
+          <p class="section-subtitle">Punya proyek? Mari kita diskusikan.</p>
+
+          <form class="contact-form">
+            <div class="form-group">
+              <label for="name">Nama Anda</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Anda</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Pesan Anda</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-submit">Kirim Pesan</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p>&copy; 2025 Digital Studio. Semua Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const username = sessionStorage.getItem("username");
+
+        // 1. SAPAAN
+        const welcomeDesktopSpan = document.getElementById(
+          "welcomeMessageDesktop"
+        );
+        const heroWelcomeEl = document.getElementById("heroWelcome");
+
+        if (username) {
+          const welcomeText = "Halo, " + username + "!";
+          if (welcomeDesktopSpan) welcomeDesktopSpan.textContent = welcomeText;
+          if (heroWelcomeEl)
+            heroWelcomeEl.textContent = "Selamat Datang, " + username + "!";
+        } else {
+          if (welcomeDesktopSpan) welcomeDesktopSpan.style.display = "none";
+        }
+
+        // 2. LOGIKA LOGOUT
+        function handleLogout() {
+          if (confirm("Apakah Anda yakin ingin logout?")) {
+            sessionStorage.removeItem("loggedin");
+            sessionStorage.removeItem("username");
+            window.location.href = "index.html";
+          }
+        }
+
+        // Fungsikan Tombol Logout di Header Mobile/Desktop
+        const logoutButtonMobile =
+          document.getElementById("logoutButtonMobile");
+        if (logoutButtonMobile) {
+          logoutButtonMobile.addEventListener("click", handleLogout);
+        }
+
+        // Fungsikan Tombol Logout di Overlay Menu
+        const logoutButtonOverlay = document.getElementById(
+          "logoutButtonOverlay"
+        );
+        if (logoutButtonOverlay) {
+          logoutButtonOverlay.addEventListener("click", handleLogout);
+        }
+
+        // 3. LOGIKA OVERLAY MENU
+        const openOverlayBtn = document.getElementById("openOverlayMenu");
+        const closeOverlayBtn = document.getElementById("closeOverlayMenu");
+        const myOverlay = document.getElementById("myOverlay");
+        const overlayLinks = myOverlay.querySelectorAll(
+          ".overlay-menu-content a"
+        );
+
+        if (openOverlayBtn && closeOverlayBtn && myOverlay) {
+          openOverlayBtn.addEventListener("click", function () {
+            myOverlay.classList.add("active");
+          });
+
+          closeOverlayBtn.addEventListener("click", function () {
+            myOverlay.classList.remove("active");
+          });
+
+          // Tutup overlay saat link di dalamnya diklik
+          overlayLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+              myOverlay.classList.remove("active");
+            });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

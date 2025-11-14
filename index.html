@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Digital Studio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      if (sessionStorage.getItem("loggedin") === "true") {
+        window.location.href = "dashboard.html";
+      }
+    </script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1rem;
+        box-sizing: border-box;
+      }
+      .login-container {
+        background-color: #ffffff;
+        padding: 2.5rem;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .login-container h1 {
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;
+      }
+      .login-container p {
+        color: #777;
+        margin-bottom: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #555;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-size: 1rem;
+      }
+      .btn-login {
+        width: 100%;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(to right, #4a90e2, #357abd);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+      }
+      .error-message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 0.75rem;
+        border: 1px solid #f5c6cb;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+      @media (max-width: 480px) {
+        .login-container {
+          padding: 1.5rem;
+        }
+        .login-container h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h1>Selamat Datang</h1>
+      <p>Silakan login untuk melihat website kami.</p>
+
+      <div id="loginError" class="error-message"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          var usernameInput = document.getElementById("username").value;
+          var passwordInput = document.getElementById("password").value;
+          var errorDiv = document.getElementById("loginError");
+
+          if (usernameInput === "admin" && passwordInput === "admin") {
+            sessionStorage.setItem("loggedin", "true");
+            sessionStorage.setItem("username", "admin");
+            window.location.href = "dashboard.html";
+          } else {
+            errorDiv.textContent = "Username atau Password salah.";
+            errorDiv.style.display = "block";
+          }
+        });
+    </script>
+  </body>
+</html>
